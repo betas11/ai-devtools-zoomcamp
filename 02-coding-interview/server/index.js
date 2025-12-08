@@ -194,7 +194,9 @@ io.on("connection", (socket) => {
   });
 });
 
+// At the bottom of server/index.js
 const PORT = process.env.PORT || 3001;
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
+  // <--- Added '0.0.0.0'
   console.log(`Server API & Socket running on port ${PORT}`);
 });
