@@ -1,0 +1,52 @@
+name: Deploy Interview App
+
+on:
+  push:
+    branches: [ "main" ]
+    # Only run if files in this specific folder change
+    paths:
+      - '02-coding-interview/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - '02-coding-interview/**'
+
+jobs:
+  test:
+    name: Run Integration Tests
+    runs-on: ubuntu-latest
+    
+    # CRITICAL: Tell all "run" commands to execute inside this folder
+    defaults:
+      run:
+        working-directory: ./02-coding-interview
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # Commands run inside ./02-coding-interview automatically due to 'defaults' above
+      - name: Install Dependencies
+        run: npm run install:all
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright Tests
+        run: npm run test:ci
+
+  deploy:
+    name: Trigger Render Deploy
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Render Deploy Hook
+        # This is a simple curl command, location doesn't matter
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
