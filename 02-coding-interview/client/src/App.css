@@ -1,0 +1,181 @@
+:root {
+  --dark-bg: #1e1e1e;
+  --darker-bg: #141414;
+  --sidebar-bg: #252526;
+  --accent: #007acc;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --border: #3e3e3e;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  background-color: var(--darker-bg);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Home Page */
+.homePageWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.formWrapper {
+  background: var(--sidebar-bg);
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  border: 1px solid var(--border);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.inputBox {
+  padding: 10px;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid var(--border);
+  background: var(--dark-bg);
+  color: #fff;
+  font-size: 16px;
+}
+
+.btn {
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.joinBtn {
+  background-color: var(--accent);
+  color: #fff;
+}
+.joinBtn:hover {
+  background-color: #0062a3;
+}
+
+.createNewBtn {
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Editor Page Layout */
+.mainWrap {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  height: 100vh;
+}
+
+.aside {
+  background: var(--sidebar-bg);
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.asideInner {
+  flex: 1;
+}
+
+.logo {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.clientsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.client {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userAvatar {
+  height: 40px;
+  width: 40px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Editor Area */
+.editorWrap {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar {
+  height: 50px;
+  background: var(--dark-bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 20px;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.selectBox {
+  padding: 5px;
+  border-radius: 4px;
+  background: var(--sidebar-bg);
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.runBtn {
+  background-color: #28a745;
+  color: white;
+  padding: 5px 15px;
+}
+
+/* Output Window */
+.outputWindow {
+  height: 25vh;
+  background: #0d0d0d;
+  border-top: 1px solid var(--border);
+  padding: 10px;
+  color: #d4d4d4;
+  font-family: "Fira Code", monospace;
+  overflow-y: auto;
+}
+.outputLine {
+  margin: 2px 0;
+}
+.error {
+  color: #ff5f56;
+}

@@ -1,0 +1,17 @@
+{
+    "name": "coding-interview-app-root",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+        "dev": "concurrently -k -n \"SERVER,CLIENT\" -c \"blue,magenta\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+        "start:server": "npm start --prefix server",
+        "start:client": "npm run dev --prefix client",
+        "test": "npx playwright test",
+        "test:ci": "concurrently -k -s first \"npm:start:server\" \"npm:test\""
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.41.0",
+        "concurrently": "^8.2.2"
+    }
+}

@@ -1,0 +1,127 @@
+openapi: 3.0.0
+info:
+  title: Online Coding Interview API
+  description: REST API specification for room management in the collaborative coding platform. These endpoints complement the Socket.IO signaling server.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001/api
+    description: Local Development Server
+
+paths:
+  /rooms:
+    get:
+      summary: List active rooms
+      description: Returns a list of all currently active collaboration rooms.
+      operationId: listRooms
+      responses:
+        "200":
+          description: A list of rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Room"
+    post:
+      summary: Create a new room
+      description: Initializes a new room instance on the server.
+      operationId: createRoom
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRoomRequest"
+      responses:
+        "201":
+          description: Room created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+        "400":
+          description: Invalid input
+
+  /rooms/{roomId}:
+    get:
+      summary: Get room details
+      description: Retrieve metadata for a specific room (active users, current language, etc.).
+      operationId: getRoom
+      parameters:
+        - name: roomId
+          in: path
+          required: true
+          description: The unique identifier of the room
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Room details found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+        "404":
+          description: Room not found
+
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - username
+      properties:
+        username:
+          type: string
+          example: "dev_candidate_01"
+        joinedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the user joined the room.
+        isHost:
+          type: boolean
+          description: Whether this user created the room.
+          default: false
+
+    Room:
+      type: object
+      required:
+        - roomId
+        - language
+        - users
+      properties:
+        roomId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        language:
+          type: string
+          enum: [javascript, python, java, cpp]
+          default: javascript
+          example: "javascript"
+        createdAt:
+          type: string
+          format: date-time
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        userCount:
+          type: integer
+          description: Total number of active users in the room.
+          example: 2
+
+    CreateRoomRequest:
+      type: object
+      required:
+        - hostUsername
+      properties:
+        hostUsername:
+          type: string
+          description: Display name of the user creating the room.
+          example: "Interviewer_Dave"
+        defaultLanguage:
+          type: string
+          enum: [javascript, python, java, cpp]
+          default: javascript
